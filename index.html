@@ -4,108 +4,136 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="ราคาน้ำมัน">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0a0a0b">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>ราคาน้ำมันวันนี้</title>
+<meta name="apple-mobile-web-app-title" content="ราคาน้ำมัน">
+<meta name="theme-color" content="#b9482b">
+<title>ราคาน้ำมัน</title>
 <style>
-:root{--gold:#d9b86c;--gold2:#f6e3ad;--fg:#f5f1e8;--sub:#9d978a;--line:rgba(217,184,108,.18)}
-*{box-sizing:border-box}
-html{background:#0a0a0b}
-body{margin:0;min-height:100vh;color:var(--fg);font:16px -apple-system,"Sukhumvit Set",sans-serif;background:radial-gradient(120% 60% at 50% 0,#2a2314 0,#0a0a0b 60%) no-repeat #0a0a0b;padding:calc(env(safe-area-inset-top) + 24px) 18px calc(env(safe-area-inset-bottom) + 32px)}
-main{max-width:460px;margin:auto}
-header{text-align:center;margin-bottom:22px}
-.eyebrow{color:var(--gold);font-size:11px;letter-spacing:.42em;margin:0 0 6px;padding-left:.42em}
-h1{font-size:28px;font-weight:600;line-height:1.5;margin:0;background:linear-gradient(100deg,#b8934a,var(--gold2),#b8934a);-webkit-background-clip:text;background-clip:text;color:transparent}
-p{color:var(--sub);margin:4px 0;font-size:12px}
-select,button{font:inherit;color:var(--fg);background:#151417;border:1px solid var(--line);border-radius:999px;padding:12px 18px}
-.bar{display:flex;gap:10px;margin:0 0 16px}select{flex:1;min-width:0;-webkit-appearance:none;appearance:none;text-align:center;text-align-last:center}
-button{color:var(--gold);width:50px;padding:0;font-size:20px}
-.hero{text-align:center;border-radius:26px;padding:24px 16px;margin-bottom:16px;border:1px solid rgba(217,184,108,.45);background:linear-gradient(150deg,#221d12,#121114 55%,#1d1910);box-shadow:0 18px 50px rgba(0,0,0,.6),inset 0 1px 0 rgba(246,227,173,.15)}
-#best{font-size:64px;font-weight:200;line-height:1.15;color:var(--gold2);font-variant-numeric:tabular-nums}
-#unit,#where{font-size:13px}
-.card{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:22px;padding:4px 18px;margin-bottom:14px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 0;border-bottom:1px solid var(--line)}
-.row:last-child{border:0}
-.price{font-size:20px;font-weight:300;color:var(--gold2);font-variant-numeric:tabular-nums}
-#tomorrow{color:var(--gold);font-size:14px;text-align:center;padding:8px 0}
-footer{text-align:center;line-height:1.6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#fff;color:#111;font:17px -apple-system,sans-serif;padding-bottom:calc(env(safe-area-inset-bottom) + 100px)}
+main,nav div{max-width:520px;margin:auto}
+button,input,select{font:inherit;color:inherit}
+header{background:linear-gradient(60deg,#8e3830,#ec602a);color:#fff;padding:calc(env(safe-area-inset-top) + 16px) 16px 64px}
+.top{max-width:488px;margin:auto;display:flex;align-items:center;justify-content:space-between}
+h1{font-size:22px;margin:0}
+.top button,.top i{width:40px;height:40px}
+.top button{border:0;border-radius:10px;background:#fff;color:#7d2f25;font-size:24px}
+#brands{display:flex;gap:12px;overflow-x:auto;padding:6px 14px 14px;margin-top:-52px;scrollbar-width:none}
+.brand{flex:0 0 auto;min-width:160px;display:flex;align-items:center;gap:10px;background:#fff;border:2px solid transparent;border-radius:16px;padding:14px;box-shadow:0 2px 10px #0002;text-align:left}
+.brand.on{border-color:#e2633a;box-shadow:0 6px 16px #0004}
+.logo{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700}
+#status{text-align:center;color:#888;font-size:14px;margin:2px 12px 12px}
+.grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;align-items:center;text-align:center;gap:4px}
+.card{margin:0 14px 14px;border-radius:16px;box-shadow:0 1px 9px #0002;padding:18px 12px;background:#fff}
+.head{font-weight:700;padding:12px;border-bottom:4px solid #cf5530}
+.name{display:flex;align-items:center;gap:10px;text-align:left}
+.drop{flex:0 0 18px;height:18px;border-radius:0 50% 50% 50%;transform:rotate(45deg)}
+.up{color:#d22}.down{color:#078a4a}
+label{display:block;margin:0 0 6px;font-weight:600}
+input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin-bottom:16px;background:#fff}
+#result{font-size:40px;text-align:center;color:#cf5530;font-weight:700}
+.note{color:#888;font-size:12px;text-align:center;margin:8px 20px;line-height:1.6}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;box-shadow:0 -2px 10px #0001;padding:8px 0 calc(env(safe-area-inset-bottom) + 8px)}
+nav div{display:flex}
+nav button{flex:1;border:0;background:none;font-size:13px;color:#777}
+nav span{display:grid;place-items:center;width:46px;height:46px;margin:0 auto 2px;border-radius:50%;font-size:22px}
+nav .on{color:#111;font-weight:600}nav .on span{background:#df6540}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
+<header><div class="top"><button id="reload" aria-label="รีเฟรช">↻</button><h1>ราคาน้ำมัน</h1><i></i></div><div style="height:4px"></div></header>
 <main>
-<header>
-<p class="eyebrow">FUEL PRICE</p>
-<h1>ราคาน้ำมันวันนี้</h1>
-<p id="status">กำลังโหลด…</p>
-</header>
-<div class="bar">
-  <select id="grade" aria-label="ชนิดน้ำมัน"></select>
-  <button id="reload" aria-label="รีเฟรช">↻</button>
-</div>
-<section class="hero">
-<p id="where"></p>
-<div id="best">–</div>
-<p id="unit"></p>
+<section id="p-price">
+  <div id="brands"></div>
+  <p id="status">กำลังโหลด…</p>
+  <div class="card head grid"><span>น้ำมัน ⛽</span><span>วันนี้ 💰</span><span>พรุ่งนี้ 📈</span></div>
+  <div id="list"></div>
+  <p class="note">ราคา กทม. อาจต่างจากหน้าปั๊ม · ช่องพรุ่งนี้อ้างอิงประกาศของบางจาก “–” คือยังไม่ทราบ<br>ข้อมูลจาก lonelyfox1/fuel-price-th บน GitHub (ไม่ใช่แหล่งทางการ)</p>
 </section>
-<div class="card" id="list"></div>
-<div class="card"><p id="tomorrow"></p></div>
-<footer><p>ราคาขายปลีก กทม. อาจต่างจากหน้าปั๊ม · ข้อมูลจากโปรเจกต์ lonelyfox1/fuel-price-th บน GitHub (ไม่ใช่แหล่งทางการ)</p></footer>
+<section id="p-calc" hidden style="padding-top:12px">
+  <div class="card">
+    <label for="fuel">ชนิดน้ำมัน (ตามปั๊มที่เลือก)</label><select id="fuel"></select>
+    <label for="money">จำนวนเงิน (บาท)</label><input id="money" type="number" inputmode="decimal" min="0" placeholder="เช่น 500">
+    <div id="result">–</div>
+  </div>
+</section>
+<section id="p-set" hidden style="padding-top:12px">
+  <div class="card"><label for="def">ปั๊มที่แสดงเมื่อเปิดแอป</label><select id="def"></select></div>
+</section>
 </main>
+<nav><div>
+  <button data-p="price" class="on"><span>⛽</span>ราคาน้ำมัน</button>
+  <button data-p="calc"><span>📝</span>คำนวณ</button>
+  <button data-p="set"><span>⚙️</span>ตั้งค่า</button>
+</div></nav>
 <script>
 const URL_DATA='https://raw.githubusercontent.com/lonelyfox1/fuel-price-th/main/data/prices.json';
 const $=id=>document.getElementById(id);
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-let data=null;
-const thDate=s=>new Date(s).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Bangkok'});
-function row(name,value){
-  const d=document.createElement('div');d.className='row';
-  const a=document.createElement('span');a.textContent=name;
-  const b=document.createElement('span');b.className='price';b.textContent=value;
-  d.append(a,b);return d;
+const LOGO={ptt:['PTT','#1479c9'],bcp:['BCP','#16865a'],shell:['SH','#d9301f'],caltex:['CTX','#00857c'],pt:['PT','#0a8f3c'],susco:['SU','#5b4bb5']};
+const COLOR={g95:'#ee7b2f',g91:'#e0294f',e20:'#e58a8f',e85:'#8bbf3f',b95:'#f2b52c',p95:'#b65bd0',p98:'#4f7df3',b7:'#2a6fc9',b20:'#178a6a',dprem:'#333',ngv:'#777'};
+let data=null,brand=store.get('brand')||'ptt';
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+const cur=()=>data.brands.find(b=>b.id===brand)||data.brands[0];
+function tomorrow(b,p){
+  const t=data.tomorrow;
+  if(!t) return null;
+  if(b.id==='bcp'){const c=t.changes.find(x=>x.grade===p.grade);if(c) return c.tomorrow}
+  return t.has_change?null:p.price;
 }
 function render(){
-  const g=$('grade').value;
-  const items=data.brands.map(b=>({b,p:b.products.find(p=>p.grade===g)})).filter(x=>x.p).sort((x,y)=>x.p.price-y.p.price);
-  $('list').replaceChildren(...items.map(({b,p})=>row(b.name+(b.stale?' (ข้อมูลเก่า)':''),p.price.toFixed(2)+' '+p.unit)));
-  const low=items[0];
-  if(low){
-    const same=items.every(x=>x.p.price===low.p.price);
-    const cheap=items.filter(x=>x.p.price===low.p.price).map(x=>x.b.name);
-    $('where').textContent=same?'ราคาเท่ากันทุกปั๊มที่มีข้อมูล':'ถูกที่สุด · '+cheap.join(', ');
-    $('best').textContent=low.p.price.toFixed(2);
-    $('unit').textContent=low.p.unit;
-  }
-  const t=data.tomorrow, c=t&&t.changes.find(x=>x.grade===g);
-  let msg='ยังไม่มีข้อมูลประกาศราคาล่วงหน้าของชนิดนี้';
-  if(c) msg=c.diff? `ประกาศบางจาก: ${c.diff>0?'ขึ้น':'ลง'} ${Math.abs(c.diff).toFixed(2)} บาท เป็น ${c.tomorrow.toFixed(2)}` : 'ประกาศบางจากล่าสุด: ไม่มีการเปลี่ยนแปลง';
-  $('tomorrow').textContent=msg;
+  const b=cur();
+  $('brands').replaceChildren(...data.brands.map(x=>{
+    const btn=el('button','brand'+(x.id===b.id?' on':''));
+    const [t,c]=LOGO[x.id]||[x.id.toUpperCase().slice(0,3),'#666'];
+    const logo=el('span','logo',t);logo.style.background=c;
+    btn.append(logo,el('b','',x.name));
+    btn.onclick=()=>{brand=x.id;const s=$('brands').scrollLeft;render();$('brands').scrollLeft=s};
+    return btn;
+  }));
+  const [y,m,d]=data.updated_at.slice(0,10).split('-');
+  $('status').textContent=`อัปเดตข้อมูลล่าสุด : ${d}-${m}-${y}`+(b.stale?' (ปั๊มนี้ข้อมูลเก่า)':'');
+  $('list').replaceChildren(...b.products.map(p=>{
+    const row=el('div','card grid'),name=el('span','name'),drop=el('i','drop');
+    drop.style.background=COLOR[p.grade]||'#999';
+    name.append(drop,el('span','',p.name));
+    const n=tomorrow(b,p);
+    row.append(name,el('span','',p.price.toFixed(2)),el('span',n===null||n===p.price?'':n>p.price?'up':'down',n===null?'–':n.toFixed(2)));
+    return row;
+  }));
+  const keep=$('fuel').value;
+  $('fuel').replaceChildren(...b.products.map(p=>new Option(p.name,p.grade)));
+  if(b.products.some(p=>p.grade===keep)) $('fuel').value=keep;
+  $('def').replaceChildren(...data.brands.map(x=>new Option(x.name,x.id)));
+  $('def').value=store.get('brand')||'ptt';
+  calc();
 }
-function use(d){
-  data=d;
-  const keep=store.get('grade')||'g95';
-  const have=d.grades.filter(g=>d.brands.some(b=>b.products.some(p=>p.grade===g.id)));
-  $('grade').replaceChildren(...have.map(g=>new Option(g.name,g.id)));
-  if(have.some(g=>g.id===keep)) $('grade').value=keep;
-  render();
+function calc(){
+  if(!data) return;
+  const p=cur().products.find(x=>x.grade===$('fuel').value),m=parseFloat($('money').value);
+  $('result').textContent=p&&m>0?(m/p.price).toFixed(2)+(p.grade==='ngv'?' กก.':' ลิตร'):'–';
 }
 async function load(){
   $('status').textContent='กำลังโหลด…';
   try{
     const r=await fetch(URL_DATA+'?t='+Date.now(),{cache:'no-store'});
     if(!r.ok) throw new Error(r.status);
-    const d=await r.json();
-    use(d);store.set('data',JSON.stringify(d));
-    $('status').textContent='ดึงข้อมูลเมื่อ '+thDate(d.updated_at);
+    data=await r.json();store.set('data',JSON.stringify(data));render();
   }catch(e){
     const old=store.get('data');
-    if(old){const d=JSON.parse(old);use(d);$('status').textContent='โหลดใหม่ไม่ได้ แสดงข้อมูลเมื่อ '+thDate(d.updated_at)}
+    if(old){data=JSON.parse(old);render();$('status').textContent+=' (โหลดใหม่ไม่ได้)'}
     else $('status').textContent='โหลดข้อมูลไม่ได้ เช็กอินเทอร์เน็ตแล้วกดรีเฟรช';
   }
 }
-$('grade').onchange=()=>{store.set('grade',$('grade').value);render()};
 $('reload').onclick=load;
+$('money').oninput=calc;$('fuel').onchange=calc;
+$('def').onchange=()=>{brand=$('def').value;store.set('brand',brand);render()};
+document.querySelectorAll('nav button').forEach(n=>n.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===n));
+  ['price','calc','set'].forEach(k=>$('p-'+k).hidden=k!==n.dataset.p);
+  scrollTo(0,0);
+});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
 load();
 </script>
