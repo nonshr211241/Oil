@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ราคาน้ำมัน">
+<meta name="color-scheme" content="light dark">
+<title>ราคาน้ำมันวันนี้</title>
+<style>
+:root{--bg:#f2f2f7;--card:#fff;--fg:#111;--sub:#6b6b70;--line:#e3e3e8;--ac:#0a7d4f}
+@media(prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--fg:#f4f4f5;--sub:#9a9aa0;--line:#2c2c2e;--ac:#35c98a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px -apple-system,sans-serif;padding:calc(env(safe-area-inset-top) + 16px) 16px 32px}
+main{max-width:520px;margin:auto}
+h1{font-size:26px;margin:0 0 4px}
+p{color:var(--sub);margin:4px 0;font-size:13px}
+select,button{font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+.bar{display:flex;gap:8px;margin:14px 0}select{flex:1}
+.card{background:var(--card);border-radius:14px;padding:4px 14px;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.price{font-weight:600;font-variant-numeric:tabular-nums}
+#tomorrow{color:var(--ac);font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>ราคาน้ำมันวันนี้</h1>
+<p id="status">กำลังโหลด…</p>
+<div class="bar">
+  <select id="grade" aria-label="ชนิดน้ำมัน"></select>
+  <button id="reload">รีเฟรช</button>
+</div>
+<div class="card" id="list"></div>
+<div class="card"><p id="tomorrow"></p></div>
+<p>ราคาขายปลีก กทม. อาจต่างจากหน้าปั๊ม · ข้อมูลจากโปรเจกต์ lonelyfox1/fuel-price-th บน GitHub (ไม่ใช่แหล่งทางการ)</p>
+</main>
+<script>
+const URL_DATA='https://raw.githubusercontent.com/lonelyfox1/fuel-price-th/main/data/prices.json';
+const $=id=>document.getElementById(id);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let data=null;
+const thDate=s=>new Date(s).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Bangkok'});
+function row(name,value){
+  const d=document.createElement('div');d.className='row';
+  const a=document.createElement('span');a.textContent=name;
+  const b=document.createElement('span');b.className='price';b.textContent=value;
+  d.append(a,b);return d;
+}
+function render(){
+  const g=$('grade').value;
+  const items=data.brands.map(b=>({b,p:b.products.find(p=>p.grade===g)})).filter(x=>x.p).sort((x,y)=>x.p.price-y.p.price);
+  $('list').replaceChildren(...items.map(({b,p})=>row(b.name+(b.stale?' (ข้อมูลเก่า)':''),p.price.toFixed(2)+' '+p.unit)));
+  const t=data.tomorrow, c=t&&t.changes.find(x=>x.grade===g);
+  let msg='ยังไม่มีข้อมูลประกาศราคาล่วงหน้าของชนิดนี้';
+  if(c) msg=c.diff? `ประกาศบางจาก: ${c.diff>0?'ขึ้น':'ลง'} ${Math.abs(c.diff).toFixed(2)} บาท เป็น ${c.tomorrow.toFixed(2)}` : 'ประกาศบางจากล่าสุด: ไม่มีการเปลี่ยนแปลง';
+  $('tomorrow').textContent=msg;
+}
+function use(d){
+  data=d;
+  const keep=store.get('grade')||'g95';
+  const have=d.grades.filter(g=>d.brands.some(b=>b.products.some(p=>p.grade===g.id)));
+  $('grade').replaceChildren(...have.map(g=>new Option(g.name,g.id)));
+  if(have.some(g=>g.id===keep)) $('grade').value=keep;
+  render();
+}
+async function load(){
+  $('status').textContent='กำลังโหลด…';
+  try{
+    const r=await fetch(URL_DATA+'?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok) throw new Error(r.status);
+    const d=await r.json();
+    use(d);store.set('data',JSON.stringify(d));
+    $('status').textContent='ดึงข้อมูลเมื่อ '+thDate(d.updated_at);
+  }catch(e){
+    const old=store.get('data');
+    if(old){const d=JSON.parse(old);use(d);$('status').textContent='โหลดใหม่ไม่ได้ แสดงข้อมูลเมื่อ '+thDate(d.updated_at)}
+    else $('status').textContent='โหลดข้อมูลไม่ได้ เช็กอินเทอร์เน็ตแล้วกดรีเฟรช';
+  }
+}
+$('grade').onchange=()=>{store.set('grade',$('grade').value);render()};
+$('reload').onclick=load;
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+load();
+</script>
+</body>
+</html>
